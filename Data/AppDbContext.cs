@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Security.Models;
-using System.Xml.Linq;
 
 namespace Security.Data
 {
@@ -11,11 +10,11 @@ namespace Security.Data
         }
 
         public DbSet<Book> Books => Set<Book>();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-
-            modelBuilder.Entity<Book>();
+            // Por ahora no hay configuraciones adicionales
         }
     }
 }

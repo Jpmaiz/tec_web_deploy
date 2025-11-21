@@ -7,10 +7,11 @@ using Security.Services;
 namespace Security.Controllers
 {
     [ApiController]
-    [Route("/api/[controller]")]
+    [Route("api/[controller]")]
     public class BookController : ControllerBase
     {
         private readonly IBookService _service;
+
         public BookController(IBookService service)
         {
             _service = service;
@@ -36,6 +37,7 @@ namespace Security.Controllers
         public async Task<IActionResult> CreateBook([FromBody] CreateBookDto dto)
         {
             if (!ModelState.IsValid) return ValidationProblem(ModelState);
+
             var book = await _service.CreateBook(dto);
             return CreatedAtAction(nameof(GetOne), new { id = book.Id }, book);
         }
@@ -45,6 +47,7 @@ namespace Security.Controllers
         public async Task<IActionResult> UpdateBook([FromBody] UpdateBookDto dto, Guid id)
         {
             if (!ModelState.IsValid) return ValidationProblem(ModelState);
+
             var book = await _service.UpdateBook(dto, id);
             return CreatedAtAction(nameof(GetOne), new { id = book.Id }, book);
         }
@@ -53,7 +56,6 @@ namespace Security.Controllers
         [Authorize(Policy = "AdminOnly")]
         public async Task<IActionResult> DeleteBook(Guid id)
         {
-            if (!ModelState.IsValid) return ValidationProblem(ModelState);
             await _service.DeleteBook(id);
             return NoContent();
         }

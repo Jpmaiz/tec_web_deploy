@@ -4,9 +4,10 @@ using Security.Repositories;
 
 namespace Security.Services
 {
-    public class BookService :IBookService
+    public class BookService : IBookService
     {
         private readonly IBookRepository _repo;
+
         public BookService(IBookRepository repo)
         {
             _repo = repo;
@@ -23,6 +24,7 @@ namespace Security.Services
                 Year = dto.Year,
                 CreatedAt = DateTime.UtcNow
             };
+
             await _repo.Add(book);
             return book;
         }
@@ -35,13 +37,13 @@ namespace Security.Services
         public async Task<Book> GetOne(Guid id)
         {
             var book = await _repo.GetOne(id);
-            if (book == null) throw new Exception($"Libro con {id} no encontrado.");
+            if (book == null) throw new Exception($"Libro con id {id} no encontrado.");
             return book;
         }
+
         public async Task<Book> UpdateBook(UpdateBookDto dto, Guid id)
         {
-            Book? book = await GetOne(id);
-            if (book == null) throw new Exception("Book doesn't exist.");
+            var book = await GetOne(id); // ya lanza excepción si no existe
 
             book.Title = dto.Title;
             book.Author = dto.Author;
@@ -54,9 +56,10 @@ namespace Security.Services
 
         public async Task DeleteBook(Guid id)
         {
-            Book? book = (await GetAll()).FirstOrDefault(b => b.Id == id);
+            var book = await _repo.GetOne(id);
             if (book == null) return;
+
             await _repo.Delete(book);
         }
     }
-};
+}
